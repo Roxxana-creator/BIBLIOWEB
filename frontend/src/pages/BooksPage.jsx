@@ -13,8 +13,8 @@ export default function BooksPage() {
     setEditingBook(null);
   };
 
-  const handleUpdate = async (data) => {
-    await updateBook(editingBook.id, data);
+  const handleUpdate = async (updatedData) => {
+    await updateBook(editingBook.id, updatedData);
     setEditingBook(null);
   };
 
