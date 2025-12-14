@@ -36,6 +36,7 @@ export function InventoryProvider({ children }) {
       prev.map((b) => (b.id === Number(id) ? res.data : b))
     );
   };
+// HU004: Eliminación de libros desde el inventario (DELETE /api/books/:id)
 
   const deleteBook = async (id) => {
     await api.delete(`/books/${id}`);
