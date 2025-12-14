@@ -1,10 +1,7 @@
-import { Routes, Route } from "react-router-dom";
-import BookList from "./pages/BookList";
+import BooksPage from "./pages/BooksPage";
 
-export default function App() {
-  return (
-    <Routes>
-      <Route path="/" element={<BookList />} />
-    </Routes>
-  );
+function App() {
+  return <BooksPage />;
 }
+
+export default App;

@@ -1,57 +1,83 @@
-import { useState } from "react";
-import { useBooks } from "../context/BookContext";
+// src/components/BookForm.jsx
+import { useEffect, useState } from "react";
 
-export default function BookForm() {
-  const { addBook } = useBooks();
-  const [title, setTitle] = useState("");
-  const [author, setAuthor] = useState("");
+export default function BookForm({ initialValues, onSubmit, submitLabel }) {
+  const [formData, setFormData] = useState({
+    title: "",
+    author: "",
+    stock: 0,
+    price: 0,
+    ...initialValues,
+  });
+
+  useEffect(() => {
+    if (initialValues) {
+      setFormData((prev) => ({ ...prev, ...initialValues }));
+    }
+  }, [initialValues]);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]:
+        name === "stock" || name === "price" ? Number(value) : value,
+    }));
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    if (!title || !author) {
-      alert("Por favor completa todos los campos");
-      return;
-    }
-
-    addBook({ title, author });
-    alert("📚 Libro agregado en modo demo");
-
-    setTitle("");
-    setAuthor("");
+    onSubmit(formData);
   };
 
   return (
-    <form style={{ marginBottom: "20px" }} onSubmit={handleSubmit}>
-      <input
-        style={{ padding: "8px", marginRight: "8px" }}
-        type="text"
-        placeholder="Título"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-      />
+    <form onSubmit={handleSubmit} style={{ marginBottom: "1.5rem" }}>
+      <h2>{submitLabel}</h2>
 
-      <input
-        style={{ padding: "8px", marginRight: "8px" }}
-        type="text"
-        placeholder="Autor"
-        value={author}
-        onChange={(e) => setAuthor(e.target.value)}
-      />
+      <div>
+        <label>Título: </label>
+        <input
+          name="title"
+          value={formData.title}
+          onChange={handleChange}
+          required
+        />
+      </div>
 
-      <button
-        type="submit"
-        style={{
-          padding: "8px 12px",
-          background: "#1f6feb",
-          border: "none",
-          color: "white",
-          cursor: "pointer",
-          borderRadius: "4px",
-        }}
-      >
-        ➕ Añadir
-      </button>
+      <div>
+        <label>Autor: </label>
+        <input
+          name="author"
+          value={formData.author}
+          onChange={handleChange}
+          required
+        />
+      </div>
+
+      <div>
+        <label>Stock: </label>
+        <input
+          type="number"
+          name="stock"
+          value={formData.stock}
+          onChange={handleChange}
+          min="0"
+        />
+      </div>
+
+      <div>
+        <label>Precio: </label>
+        <input
+          type="number"
+          name="price"
+          value={formData.price}
+          onChange={handleChange}
+          min="0"
+          step="0.01"
+        />
+      </div>
+
+      <button type="submit">Guardar</button>
     </form>
   );
 }

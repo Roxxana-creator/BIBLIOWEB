@@ -1,14 +1,13 @@
+// src/main.jsx
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
-import { BrowserRouter } from "react-router-dom";
-import { BookProvider } from "./context/BookContext";
-import "./styles/style.css";
+import { InventoryProvider } from "./context/InventoryContext.jsx";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
-  <BrowserRouter>
-    <BookProvider>
+  <React.StrictMode>
+    <InventoryProvider>
       <App />
-    </BookProvider>
-  </BrowserRouter>
+    </InventoryProvider>
+  </React.StrictMode>
 );
