@@ -60,7 +60,7 @@ const {
       res.status(500).json({ message: "Error al actualizar el libro" });
     }
   }
-  
+  // HU004: Eliminación de libros del inventario (DELETE /api/books/:id)
   async function deleteBookController(req, res) {
     try {
       const id = Number(req.params.id);
@@ -70,7 +70,7 @@ const {
         return res.status(404).json({ message: "Libro no encontrado" });
       }
   
-      res.json({ message: "Libro eliminado" });
+      res.json({ message: "Libro eliminado correctamente" });
     } catch (error) {
       console.error("Error al eliminar libro:", error);
       res.status(500).json({ message: "Error al eliminar el libro" });
