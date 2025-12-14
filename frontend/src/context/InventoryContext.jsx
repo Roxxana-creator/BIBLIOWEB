@@ -9,6 +9,8 @@ export function InventoryProvider({ children }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  // HU002: Consulta del inventario desde el backend (GET /api/books)
+
   const fetchBooks = async () => {
     try {
       setLoading(true);
