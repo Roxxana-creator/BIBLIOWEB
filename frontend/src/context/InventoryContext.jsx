@@ -1,15 +1,11 @@
-// src/context/InventoryContext.jsx
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import api from "../services/api";
-
-const InventoryContext = createContext();
+import { InventoryContext } from "./ContextInstance";
 
 export function InventoryProvider({ children }) {
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-
-  // HU002: Consulta del inventario desde el backend (GET /api/books)
 
   const fetchBooks = async () => {
     try {
@@ -19,7 +15,7 @@ export function InventoryProvider({ children }) {
       setError(null);
     } catch (err) {
       console.error(err);
-      setError("Error al cargar el inventario de libros");
+      setError("Error al cargar el catálogo bibliográfico");
     } finally {
       setLoading(false);
     }
@@ -33,14 +29,13 @@ export function InventoryProvider({ children }) {
   const updateBook = async (id, bookData) => {
     const res = await api.put(`/books/${id}`, bookData);
     setBooks((prev) =>
-      prev.map((b) => (b.id === Number(id) ? res.data : b))
+      prev.map((b) => (b._id === res.data._id ? res.data : b))
     );
   };
-// HU004: Eliminación de libros desde el inventario (DELETE /api/books/:id)
 
   const deleteBook = async (id) => {
     await api.delete(`/books/${id}`);
-    setBooks((prev) => prev.filter((b) => b.id !== Number(id)));
+    setBooks((prev) => prev.filter((b) => b._id !== id));
   };
 
   useEffect(() => {
@@ -62,12 +57,4 @@ export function InventoryProvider({ children }) {
       {children}
     </InventoryContext.Provider>
   );
-}
-
-export function useInventory() {
-  const context = useContext(InventoryContext);
-  if (!context) {
-    throw new Error("useInventory debe usarse dentro de un InventoryProvider");
-  }
-  return context;
 }

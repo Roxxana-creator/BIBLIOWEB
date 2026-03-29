@@ -1,3 +1,4 @@
+import "./App.css";
 import BooksPage from "./pages/BooksPage";
 
 function App() {

@@ -6,7 +6,7 @@ const bookSchema = new mongoose.Schema(
     author: { type: String, required: true, trim: true },
     category: { type: String, trim: true },
     stock: { type: Number, required: true, min: 0 },
-    price: { type: Number, required: true, min: 0 }
+    isbn: { type: String, required: true, trim: true }
   },
   { timestamps: true }
 );

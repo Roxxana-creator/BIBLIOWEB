@@ -1,0 +1,22 @@
+export let books = [
+  { id: 1, title: "Cien años de soledad", author: "Gabriel García Márquez", stock: 5, isbn: "9780307474728" },
+  { id: 2, title: "Don Quijote de la Mancha", author: "Miguel de Cervantes", stock: 3, isbn: "9788424119479" },
+  { id: 3, title: "La sombra del viento", author: "Carlos Ruiz Zafón", stock: 4, isbn: "9788408172177" },
+  { id: 4, title: "El amor en los tiempos del cólera", author: "Gabriel García Márquez", stock: 6, isbn: "9780307389732" },
+  { id: 5, title: "Crónica de una muerte anunciada", author: "Gabriel García Márquez", stock: 7, isbn: "9780307474729" },
+  { id: 6, title: "Rayuela", author: "Julio Cortázar", stock: 2, isbn: "9788437604579" },
+  { id: 7, title: "Ficciones", author: "Jorge Luis Borges", stock: 5, isbn: "9788426400339" },
+  { id: 8, title: "El túnel", author: "Ernesto Sabato", stock: 3, isbn: "9788437604609" },
+  { id: 9, title: "Pedro Páramo", author: "Juan Rulfo", stock: 4, isbn: "9788437604586" },
+  { id: 10, title: "La ciudad y los perros", author: "Mario Vargas Llosa", stock: 6, isbn: "9788420471830" },
+  { id: 11, title: "El principito", author: "Antoine de Saint-Exupéry", stock: 10, isbn: "9780156012195" },
+  { id: 12, title: "1984", author: "George Orwell", stock: 8, isbn: "9780451524935" },
+  { id: 13, title: "Rebelión en la granja", author: "George Orwell", stock: 7, isbn: "9780451526342" },
+  { id: 14, title: "Orgullo y prejuicio", author: "Jane Austen", stock: 5, isbn: "9780141439518" },
+  { id: 15, title: "Matar a un ruiseñor", author: "Harper Lee", stock: 6, isbn: "9780061120084" },
+  { id: 16, title: "El código Da Vinci", author: "Dan Brown", stock: 4, isbn: "9780307474278" },
+  { id: 17, title: "Harry Potter y la piedra filosofal", author: "J.K. Rowling", stock: 9, isbn: "9788478884452" },
+  { id: 18, title: "Los juegos del hambre", author: "Suzanne Collins", stock: 5, isbn: "9780439023528" },
+  { id: 19, title: "El señor de los anillos", author: "J.R.R. Tolkien", stock: 3, isbn: "9780618640157" },
+  { id: 20, title: "La metamorfosis", author: "Franz Kafka", stock: 4, isbn: "9788437604570" }
+];

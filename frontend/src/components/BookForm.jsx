@@ -1,27 +1,18 @@
-// src/components/BookForm.jsx
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export default function BookForm({ initialValues, onSubmit, submitLabel }) {
   const [formData, setFormData] = useState({
-    title: "",
-    author: "",
-    stock: 0,
-    price: 0,
-    ...initialValues,
+    title: initialValues?.title || "",
+    author: initialValues?.author || "",
+    stock: initialValues?.stock ?? 0,
+    isbn: initialValues?.isbn || "",
   });
-
-  useEffect(() => {
-    if (initialValues) {
-      setFormData((prev) => ({ ...prev, ...initialValues }));
-    }
-  }, [initialValues]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [name]:
-        name === "stock" || name === "price" ? Number(value) : value,
+      [name]: name === "stock" ? Number(value) : value,
     }));
   };
 
@@ -31,53 +22,68 @@ export default function BookForm({ initialValues, onSubmit, submitLabel }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ marginBottom: "1.5rem" }}>
+    <div className="card">
       <h2>{submitLabel}</h2>
 
-      <div>
-        <label>Título: </label>
-        <input
-          name="title"
-          value={formData.title}
-          onChange={handleChange}
-          required
-        />
-      </div>
+      <form onSubmit={handleSubmit}>
+        <div className="form-grid">
+          <div className="form-group">
+            <label htmlFor="title">Título</label>
+            <input
+              id="title"
+              name="title"
+              value={formData.title}
+              onChange={handleChange}
+              placeholder="Ingrese el título del libro"
+              required
+            />
+          </div>
 
-      <div>
-        <label>Autor: </label>
-        <input
-          name="author"
-          value={formData.author}
-          onChange={handleChange}
-          required
-        />
-      </div>
+          <div className="form-group">
+            <label htmlFor="author">Autor</label>
+            <input
+              id="author"
+              name="author"
+              value={formData.author}
+              onChange={handleChange}
+              placeholder="Ingrese el autor"
+              required
+            />
+          </div>
 
-      <div>
-        <label>Stock: </label>
-        <input
-          type="number"
-          name="stock"
-          value={formData.stock}
-          onChange={handleChange}
-          min="0"
-        />
-      </div>
+          <div className="form-group">
+            <label htmlFor="stock">Ejemplares disponibles</label>
+            <input
+              id="stock"
+              type="number"
+              name="stock"
+              value={formData.stock}
+              onChange={handleChange}
+              min="0"
+              required
+            />
+          </div>
 
-      <div>
-        <label>Precio: </label>
-        <input
-          type="number"
-          name="price"
-          value={formData.price}
-          onChange={handleChange}
-          min="0"
-          step="0.01"
-        />
-      </div>
+          <div className="form-group">
+            <label htmlFor="isbn">ISBN</label>
+            <input
+              id="isbn"
+              type="text"
+              name="isbn"
+              value={formData.isbn}
+              onChange={handleChange}
+              placeholder="Ingrese el ISBN"
+              required
+            />
+          </div>
+        </div>
 
-      <button type="submit">Guardar</button>
-    </form>
+        <div className="actions-row">
+          <button type="submit" className="btn btn-primary">
+            {submitLabel}
+          </button>
+        </div>
+      </form>
+    </div>
   );
 }
